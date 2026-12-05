@@ -24,15 +24,6 @@ Product products[PRODUCT_COUNT] = {
 };
 
 
-// char product_name[10][20] = { // 제품 이름
-//     {"갑자칩"},{"초코칩"},{"비스킷"},{"새우깡"},{"양파링"},{"초콜릿"},{"달고나"},{"뻥튀기"}, {"사탕"},{"젤리"}
-// };
-// int product_price[10] = { // 상품 가격
-//     1700, 2500, 2000, 1600, 1700, 1200, 1000, 1500, 500, 1200
-// };
-// int product_stock[10] = { // 상품 재고 수
-//     8, 6, 10, 14, 5, 11, 0, 2, 20, 15
-// };
 
 int veding_menu(); // 자판기 메뉴 출력
 int veding_input(); // 현금 투입
@@ -48,7 +39,14 @@ int main(){
         int num;
         printf("[!] 메뉴 선택 >>");
         // 숫자가 아닌 다른 문자를 입력할 시 안내 문구 출력
-        scanf("%d", &num);
+        if (scanf("%d", &num) != 1) {
+            int ch;
+            printf("[!] 숫자로 입력해주세요.\n");
+            while ((ch = getchar()) != '\n' && ch != EOF) {
+            }
+            continue;  // 반복문의 처음으로 돌아감
+        }
+
         printf("---------------------------------------\n");
         if (num == 0) { // 프로그램 종료
             printf("[!] 자판기를 종료합니다.");
@@ -151,7 +149,7 @@ int veding_buy(){
                 products[num-1].stock--;
                 money -= products[num-1].price;
                 printf("[!] 구매한 상품 : %s (%4d원)\n", products[num-1].name, products[num-1].price);
-                printf("[!] 현재 남은재고 : %d개\n", products[num-1].stock);
+                printf("[!] 현재 남은재고 : %d\n", products[num-1].stock);
                 veding_menu();
                 break;
             }
