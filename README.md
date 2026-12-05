@@ -32,7 +32,7 @@ C언어에서 배운 조건문, 반복문, 배열과 함수 등을 활용하여
 - 테스트 입력과 실제 결과는 [`docs/test_result.md`](docs/test_result.md)에 정리하였습니다.
 - 실행 화면은 [`screenshots`](screenshots/) 폴더에 있습니다.
 
-## 오류 수정
+## 개선 사항
 
 - 개발 중 발견한 문제와 해결 과정, 개선 사항은 [`docs/report.md`](docs/report.md)에 정리하였습니다.
 
