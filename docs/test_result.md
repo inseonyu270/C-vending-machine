@@ -25,8 +25,8 @@
 - **테스트:** 문자 입력 후 안내 문구가 한 번 출력되고, 다시 메뉴를 입력할 수 있는지 확인했다.
 
 
-수정 전: [`menu_non_number_input_before.png`  ](../screenshots/menu_non_number_input_before.png)  ![menu_non_number_input_before.png](../screenshots/menu_non_number_input_before.png)
-수정 후: [`menu_non_number_input_after.png`](../screenshots/menu_non_number_input_after.png)![menu_non_number_input_after.png](../screenshots/menu_non_number_input_after.png)
+수정 전: [`menu_non_number_input_before.png`  ](../screenshots/menu_non_number_input_before.png)  
+수정 후: [`menu_non_number_input_after.png`](../screenshots/menu_non_number_input_after.png)
 
 ### 상품 구매 중 숫자가 아닌 문자 입력
 
