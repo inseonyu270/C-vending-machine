@@ -36,9 +36,9 @@
 - 확인할 결과: 숫자 입력 안내가 한 번 출력되고, 상품 번호를 다시 입력할 수 있음
 
 수정 전:
-![purchase_non_numeric_input_test_before.png](../screenshots/purchase_non_numeric_input_test_before.png)[`purchase_non_numeric_input_test_before.png`](../screenshots/purchase_non_numeric_input_test_before.png)  
+[`purchase_non_numeric_input_test_before.png`](../screenshots/purchase_non_numeric_input_test_before.png)  
 수정 후:
-![purchase_non_numeric_input_test_after.png](../screenshots/purchase_non_numeric_input_test_after.png)[`purchase_non_numeric_input_test_after.png`  ](../screenshots/purchase_non_numeric_input_test_after.png)
+[`purchase_non_numeric_input_test_after.png`  ](../screenshots/purchase_non_numeric_input_test_after.png)
 
 ### 재고 추가에 음수 입력
 
@@ -47,5 +47,5 @@
 - 수정 내용: 추가 수량이 1개 이상인지 확인하고, 0 이하이면 재입력하도록 수정함
 - 확인할 결과: 재고가 감소하지 않고, 1개 이상 입력하라는 안내가 출력됨
 
-수정 전: [`tock_negative_quantity_test_before.png`  ](../screenshots/tock_negative_quantity_test_before.png) ![tock_negative_quantity_test_before.png](../screenshots/tock_negative_quantity_test_before.png) 
-수정 후: [`tock_negative_quantity_test_after.png`](../screenshots/tock_negative_quantity_test_after.png)![tock_negative_quantity_test_after.png](../screenshots/tock_negative_quantity_test_after.png)
+수정 전: [`tock_negative_quantity_test_before.png`  ](../screenshots/tock_negative_quantity_test_before.png) 
+수정 후: [`tock_negative_quantity_test_after.png`](../screenshots/tock_negative_quantity_test_after.png)
