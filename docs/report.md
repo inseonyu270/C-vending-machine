@@ -22,8 +22,8 @@
 
 
 ### 관련 스크린샷
-- 수정 전 화면: [`screenshots/invalid_menu_before.png`](../screenshots/invalid_menu_before.png)
-- 수정 후 화면: [`screenshots/invalid_menu_after.png`](../screenshots/invalid_menu_after.png)
+- [수정 전 화면](../screenshots/invalid_menu_before.png)
+- [수정 후 화면](../screenshots/invalid_menu_after.png)
 
 
 ## 2. 0원 투입 처리
@@ -41,8 +41,8 @@
 0을 입력했을 때 안내 문구가 출력되고 잔액이 변하지 않는지 다시 실행해 확인했다.
 
 ### 관련 스크린샷
-- 수정 전 화면: [`screenshots/zero_input_before.png`](../screenshots/zero_input_before.png)
-- 수정 후 화면: [`screenshots/zero_input_after.png`](../screenshots/zero_input_after.png)
+- [수정 전 화면](../screenshots/zero_input_before.png)
+- [수정 후 화면](../screenshots/zero_input_after.png)
 
 ## 3. 숫자가 아닌 메뉴 입력 처리
 
@@ -59,5 +59,53 @@
 문자를 입력했을 때 안내 문구가 출력되고 메뉴를 다시 입력할 수 있는지 확인했다.
 
 ### 관련 스크린샷
-- 수정 전 화면: [`screenshots/menu_non_number_input_before.png`](../screenshots/menu_non_number_input_before.png)
-- 수정 후 화면: [`screenshots/menu_non_number_input_after.png`](../screenshots/menu_non_number_input_after.png)
+- [수정 전 화면](../screenshots/menu_non_number_input_before.png)
+- [수정 후 화면](../screenshots/menu_non_number_input_after.png)
+
+## 4. 상품 구매 중 숫자가 아닌 문자 입력 처리
+
+### 문제 상황
+상품 구매 번호를 입력할 때 숫자가 아닌 문자를 입력하면 안내 문구가 반복 출력되는 문제가 있었다.
+
+### 원인
+`scanf("%d", &num)`의 입력 성공 여부를 확인하지 않아, 숫자가 아닌 문자가 입력 버퍼에 남아 반복해서 읽혔다.
+
+### 해결 방법
+`scanf`의 반환값으로 숫자 입력 여부를 확인하도록 수정했다. 숫자가 아닌 입력이면 안내 문구를 출력하고 입력 버퍼를 비운 뒤 상품 번호를 다시 입력받도록 했다.
+
+### 수정 후 확인
+문자 입력 후 숫자로 된 상품 번호를 다시 입력했을 때, 안내 문구가 출력되고 상품 번호를 다시 입력받는지 확인한다.
+
+### 관련 스크린샷
+- [수정 전 화면](../screenshots/purchase_non_numeric_input_test_before.png)
+- [수정 후 화면](../screenshots/purchase_non_numeric_input_test_after.png)
+
+
+## 5. 재고 추가 시 음수 입력 처리
+
+### 문제 상황
+재고 추가 수량에 음수를 입력하면 상품 재고가 오히려 줄어드는 문제가 있었다.
+
+### 원인
+입력한 수량이 0보다 큰지 확인하지 않고 해당 값을 기존 재고에 더했다.
+
+### 해결 방법
+추가 수량이 1개 이상인지 확인하도록 수정했다. 0 이하의 수량을 입력하면 안내 문구를 출력하고 다시 입력받도록 했다.
+
+### 수정 후 확인
+음수를 입력했을 때 기존 재고가 줄어들지 않고, 1개 이상 입력하라는 안내 문구가 출력되는지 확인한다. 이후 양수를 입력했을 때 재고가 정상적으로 늘어나는지도 확인한다.
+
+### 관련 스크린샷
+- [수정 전 화면](../screenshots/tock_negative_quantity_test_before.png)
+- [수정 후 화면](../screenshots/tock_negative_quantity_test_after.png) 
+
+## 6. 함수 반환형 및 메뉴 표시 개선
+
+### 문제 상황
+반환값을 사용하지 않는 일부 함수가 `int`형으로 선언되어 있어, 함수가 끝날 때 값을 반환하지 않는 컴파일 경고가 발생할 수 있었다. 또한 매출 확인·초기화나 잔돈 반환 뒤에는 메뉴가 다시 표시되지 않는 경우가 있었다.
+
+### 해결 방법
+반환값을 사용하지 않는 함수의 반환형을 `void`로 변경했다. 매출 확인·초기화와 잔돈 반환 기능이 끝난 뒤 메뉴를 다시 출력하도록 수정했다.
+
+### 수정 후 확인
+`-Wall -Wextra` 옵션으로 컴파일해 경고가 없는지 확인하고, 기능 실행 뒤 메뉴가 다시 표시되는지 확인했다.
