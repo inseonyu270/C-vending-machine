@@ -15,6 +15,7 @@ C언어에서 배운 조건문, 반복문, 배열과 함수 등을 활용하여
 ## 개발 환경
 - 프로그래밍 언어 : C
 - 개발 도구 : CLion
+- 소스코드 : [`src/C-vending-machine`](src/C-vending-machine)
 
 ## 구현 기능
 - 상품 목록과 가격 표시
